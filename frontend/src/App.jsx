@@ -117,31 +117,298 @@ const PROJECTS = [
   }
 ];
 
+const SKILL_LOGOS = {
+  python: <i className="fab fa-python" style={{ color: '#3776AB' }}></i>,
+  c: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#00599C" />
+      <text x="12" y="16" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700" fontFamily="Inter, sans-serif">C</text>
+    </svg>
+  ),
+  cpp: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#004482" />
+      <text x="12" y="15" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="700" fontFamily="Inter, sans-serif">C++</text>
+    </svg>
+  ),
+  java: <i className="fab fa-java" style={{ color: '#EA2D2E' }}></i>,
+  oop: <i className="fas fa-cubes" style={{ color: '#6366f1' }}></i>,
+  dsa: <i className="fas fa-diagram-project" style={{ color: '#0ea5e9' }}></i>,
+  ml: <i className="fas fa-brain" style={{ color: '#8b5cf6' }}></i>,
+  rf: <i className="fas fa-tree" style={{ color: '#16a34a' }}></i>,
+  geo: <i className="fas fa-earth-americas" style={{ color: '#0284c7' }}></i>,
+  analytics: <i className="fas fa-chart-line" style={{ color: '#2563eb' }}></i>,
+  cleaning: <i className="fas fa-broom" style={{ color: '#f59e0b' }}></i>,
+  eda: <i className="fas fa-magnifying-glass-chart" style={{ color: '#06b6d4' }}></i>,
+  viz: <i className="fas fa-chart-pie" style={{ color: '#ec4899' }}></i>,
+  llm: <i className="fas fa-robot" style={{ color: '#7c3aed' }}></i>,
+  langchain: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="#1C3C3C" />
+      <path d="M8.5 14.5a3 3 0 0 1 0-4.24l1.76-1.76a3 3 0 0 1 4.24 4.24l-.88.88" fill="none" stroke="#34d399" strokeWidth="2" strokeLinecap="round" />
+      <path d="M15.5 9.5a3 3 0 0 1 0 4.24l-1.76 1.76a3 3 0 0 1-4.24-4.24l.88-.88" fill="none" stroke="#a7f3d0" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  ),
+  mern: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="2.2" fill="#0ea5e9" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="4" fill="none" stroke="#0ea5e9" strokeWidth="1.5" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)" fill="none" stroke="#22c55e" strokeWidth="1.5" />
+      <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)" fill="none" stroke="#0284c7" strokeWidth="1.5" />
+    </svg>
+  ),
+  fastapi: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#009688" />
+      <path d="M13.2 5.5L7.5 13h4.2l-.9 5.5L16.5 11h-4.2l.9-5.5z" fill="#ffffff" />
+    </svg>
+  ),
+  aws: <i className="fab fa-aws" style={{ color: '#FF9900' }}></i>,
+  cloud: <i className="fas fa-cloud" style={{ color: '#0ea5e9' }}></i>,
+  pandas: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="3" width="3" height="10" rx="1" fill="#150458" />
+      <rect x="5" y="15" width="3" height="6" rx="1" fill="#E70488" />
+      <rect x="10.5" y="7" width="3" height="14" rx="1" fill="#150458" />
+      <rect x="16" y="3" width="3" height="6" rx="1" fill="#FFCA00" />
+      <rect x="16" y="11" width="3" height="10" rx="1" fill="#150458" />
+    </svg>
+  ),
+  numpy: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#4D77CF" />
+      <path d="M8 16V8l8 8V8" fill="none" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  matplotlib: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" fill="#ffffff" stroke="#11557C" strokeWidth="1.8" />
+      <path d="M12 12L12 3.5A8.5 8.5 0 0 1 19.5 16Z" fill="#2563eb" opacity="0.8" />
+      <path d="M12 12L19.5 16A8.5 8.5 0 0 1 6 18.5Z" fill="#f59e0b" opacity="0.85" />
+      <path d="M12 12L6 18.5A8.5 8.5 0 0 1 12 3.5Z" fill="#10b981" opacity="0.75" />
+    </svg>
+  ),
+  seaborn: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#4C72B0" />
+      <path d="M4 14c3-5 5-5 8 0s5 5 8 0" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
+      <path d="M4 10c3-4 5-4 8 0s5 4 8 0" fill="none" stroke="#93c5fd" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  sklearn: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="9.5" cy="13.5" r="6.5" fill="#F89939" />
+      <circle cx="15.5" cy="9.5" r="5" fill="#3499CD" opacity="0.92" />
+    </svg>
+  ),
+  opencv: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="6.5" r="3.5" fill="none" stroke="#FF0000" strokeWidth="2.4" />
+      <circle cx="6.8" cy="15.5" r="3.5" fill="none" stroke="#00C853" strokeWidth="2.4" />
+      <circle cx="17.2" cy="15.5" r="3.5" fill="none" stroke="#2962FF" strokeWidth="2.4" />
+    </svg>
+  ),
+  plotly: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="#111827" />
+      <rect x="6" y="13" width="2.5" height="5" rx="1" fill="#6366f1" />
+      <rect x="10.75" y="9" width="2.5" height="9" rx="1" fill="#38bdf8" />
+      <rect x="15.5" y="6" width="2.5" height="12" rx="1" fill="#818cf8" />
+    </svg>
+  ),
+  jupyter: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(-25 12 12)" fill="none" stroke="#F37626" strokeWidth="2" />
+      <circle cx="18" cy="5.5" r="2" fill="#767677" />
+      <circle cx="6" cy="18.5" r="1.8" fill="#767677" />
+      <circle cx="19" cy="16.5" r="1.4" fill="#9E9E9E" />
+    </svg>
+  ),
+  colab: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8.5 8a4 4 0 1 0 0 8h.8" fill="none" stroke="#F9AB00" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M15.5 16a4 4 0 1 0 0-8h-.8" fill="none" stroke="#E37400" strokeWidth="2.6" strokeLinecap="round" />
+    </svg>
+  ),
+  git: <i className="fab fa-git-alt" style={{ color: '#F05032' }}></i>,
+  github: <i className="fab fa-github" style={{ color: '#0f172a' }}></i>,
+  vscode: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.5 2.5L21 4.2v15.6l-3.5 1.7L8.8 14l-4.3 3.3L3 16.1V7.9l1.5-1.2L8.8 10l8.7-7.5z" fill="#007ACC" />
+      <polygon points="17.5,6.6 11.4,12 17.5,17.4" fill="#ffffff" opacity="0.22" />
+    </svg>
+  ),
+  excel: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" fill="#217346" />
+      <path d="M8 8l8 8M16 8l-8 8" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  ),
+  powerbi: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4" y="13" width="4" height="8" rx="1" fill="#F2C811" />
+      <rect x="10" y="9" width="4" height="12" rx="1" fill="#E6AD10" />
+      <rect x="16" y="4" width="4" height="17" rx="1" fill="#C98A09" />
+    </svg>
+  ),
+  tableau: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v6M9 6h6" stroke="#E97627" strokeWidth="2" strokeLinecap="round" />
+      <path d="M12 15v6M9 18h6" stroke="#1F77B4" strokeWidth="2" strokeLinecap="round" />
+      <path d="M5 9v6M2 12h6" stroke="#59A14F" strokeWidth="2" strokeLinecap="round" />
+      <path d="M19 9v6M16 12h6" stroke="#E15759" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  ),
+  canva: (
+    <svg className="skill-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#00C4CC" />
+      <text x="12" y="16" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700" fontFamily="Georgia, serif">C</text>
+    </svg>
+  ),
+  figma: <i className="fab fa-figma" style={{ color: '#F24E1E' }}></i>
+};
+
+const SKILL_CATEGORIES = [
+  {
+    title: 'Languages',
+    icon: 'fas fa-terminal',
+    skills: [
+      { name: 'Python', logo: 'python' },
+      { name: 'C', logo: 'c' },
+      { name: 'C++', logo: 'cpp' },
+      { name: 'Java', logo: 'java' }
+    ]
+  },
+  {
+    title: 'Core Concepts',
+    icon: 'fas fa-sitemap',
+    skills: [
+      { name: 'Object-Oriented Programming (OOP)', logo: 'oop' },
+      { name: 'Data Structures & Algorithms (DSA)', logo: 'dsa' }
+    ]
+  },
+  {
+    title: 'AI & Data',
+    icon: 'fas fa-brain',
+    skills: [
+      { name: 'Machine Learning', logo: 'ml' },
+      { name: 'Random Forest', logo: 'rf' },
+      { name: 'Geospatial Analysis', logo: 'geo' },
+      { name: 'Data Analytics', logo: 'analytics' },
+      { name: 'Data Cleaning', logo: 'cleaning' },
+      { name: 'Exploratory Data Analysis', logo: 'eda' },
+      { name: 'Data Visualization', logo: 'viz' }
+    ]
+  },
+  {
+    title: 'GenAI & ML Tools',
+    icon: 'fas fa-wand-magic-sparkles',
+    skills: [
+      { name: 'LLMs', logo: 'llm' },
+      { name: 'LangChain', logo: 'langchain' }
+    ]
+  },
+  {
+    title: 'Web Development',
+    icon: 'fas fa-globe',
+    skills: [
+      { name: 'MERN Stack (MongoDB, Express.js, React, Node.js)', logo: 'mern' },
+      { name: 'FastAPI', logo: 'fastapi' }
+    ]
+  },
+  {
+    title: 'Cloud',
+    icon: 'fas fa-cloud',
+    skills: [
+      { name: 'AWS (Cloud Practitioner)', logo: 'aws' },
+      { name: 'Cloud Computing', logo: 'cloud' }
+    ]
+  },
+  {
+    title: 'Python Libraries',
+    icon: 'fab fa-python',
+    skills: [
+      { name: 'Pandas', logo: 'pandas' },
+      { name: 'NumPy', logo: 'numpy' },
+      { name: 'Matplotlib', logo: 'matplotlib' },
+      { name: 'Seaborn', logo: 'seaborn' },
+      { name: 'Scikit-learn', logo: 'sklearn' },
+      { name: 'OpenCV', logo: 'opencv' },
+      { name: 'Plotly', logo: 'plotly' }
+    ]
+  },
+  {
+    title: 'Tools',
+    icon: 'fas fa-tools',
+    skills: [
+      { name: 'Jupyter Notebook', logo: 'jupyter' },
+      { name: 'Google Colab', logo: 'colab' },
+      { name: 'Git', logo: 'git' },
+      { name: 'GitHub', logo: 'github' },
+      { name: 'VS Code', logo: 'vscode' },
+      { name: 'Excel', logo: 'excel' },
+      { name: 'Power BI', logo: 'powerbi' },
+      { name: 'Tableau', logo: 'tableau' },
+      { name: 'Canva', logo: 'canva' },
+      { name: 'Figma', logo: 'figma' }
+    ]
+  }
+];
+
 const CERTIFICATIONS = [
   {
-    title: 'NPTEL Design Thinking Certification',
-    issuer: 'NPTEL (80% Elite + Silver)',
+    title: 'AWS Cloud Practitioner',
+    issuer: 'AWS · DEC 2026',
+    badge: 'Certified',
+    variant: 'aws',
+    icon: 'fab fa-aws'
+  },
+  {
+    title: 'Social Networks',
+    issuer: 'NPTEL · NOV 2026',
+    badge: 'Certified',
+    variant: 'nptel',
+    icon: 'fas fa-share-nodes'
+  },
+  {
+    title: 'Responsible & Safe AI Systems',
+    issuer: 'NPTEL · NOV 2026',
+    badge: 'Certified',
+    variant: 'nptel',
+    icon: 'fas fa-shield-halved'
+  },
+  {
+    title: 'Data Fundamentals',
+    issuer: 'IBM SkillsBuild · OCT 2026',
+    badge: 'Certified',
+    variant: 'ibm',
+    icon: 'fas fa-database'
+  },
+  {
+    title: 'Design Thinking - A Primer',
+    issuer: 'NPTEL (80% Elite + Silver Badge) · APR 2026',
     badge: 'Elite + Silver',
-    isNptel: true,
+    variant: 'nptel',
     icon: 'fas fa-lightbulb'
   },
   {
     title: 'Java Programming',
-    issuer: 'Oracle',
+    issuer: 'Oracle · OCT 2025',
     badge: 'Certified',
+    variant: 'oracle',
     icon: 'fab fa-java'
+  },
+  {
+    title: 'Mastering DSA using C and C++',
+    issuer: 'Udemy · APR 2025',
+    badge: 'Completed',
+    icon: 'fas fa-project-diagram'
   },
   {
     title: 'MATLAB OnRamp',
     issuer: 'MathWorks',
     badge: 'Certified',
     icon: 'fas fa-wave-square'
-  },
-  {
-    title: 'DSA using C & C++',
-    issuer: 'Programming Course',
-    badge: 'Completed',
-    icon: 'fas fa-project-diagram'
   },
   {
     title: 'C Programming Training',
@@ -154,13 +421,6 @@ const CERTIFICATIONS = [
     issuer: 'Professional Course',
     badge: 'Completed',
     icon: 'fas fa-code-branch'
-  },
-  {
-    title: 'Data Fundamentals',
-    issuer: 'IBM SkillsBuild · OCT 2026',
-    badge: 'Certified',
-    isIbm: true,
-    icon: 'fas fa-database'
   }
 ];
 
@@ -314,7 +574,7 @@ export default function App() {
   const triggerStatsCounter = () => {
     const duration = 1800;
     const start = performance.now();
-    const targets = { skillrack: 720, leetcode: 189, rating: 1693, hackerrank: 1 };
+    const targets = { skillrack: 720, leetcode: 240, rating: 1850, hackerrank: 1 };
 
     const frame = (now) => {
       const elapsed = now - start;
@@ -582,7 +842,7 @@ export default function App() {
             <a href="#projects" className="btn btn-primary">
               <i className="fas fa-rocket"></i> View Projects
             </a>
-            <a href="Saaiprasath_S_Data_Analytics_Resume (1).pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" id="download-resume">
+            <a href="Saaiprasath_S_Resume (2).pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" id="download-resume">
               <i className="fas fa-file-pdf"></i> Resume
             </a>
             <button className="btn btn-video-intro" onClick={() => setIsVideoOpen(true)} aria-label="Watch My Self Introduction Video">
@@ -680,7 +940,7 @@ export default function App() {
                     <span className="tl-year">2023 – Present</span>
                     <h4>B.Tech — Artificial Intelligence & Data Science</h4>
                     <p>Sri Eshwar College of Engineering</p>
-                    <div className="tl-badge">CGPA: 8.0</div>
+                    <div className="tl-badge">CGPA: 7.97</div>
                   </div>
                 </div>
                 <div className="timeline-item">
@@ -716,97 +976,26 @@ export default function App() {
             <p className="section-subtitle">A curated set of tools and technologies I work with</p>
           </div>
           <div className="skills-grid">
-            <div className="skill-category glass-card reveal-up">
-              <div className="skill-cat-header">
-                <div className="skill-icon"><i className="fas fa-terminal"></i></div>
-                <h3>Programming</h3>
-              </div>
-              <div className="skill-bars">
-                <div className="skill-bar-item" data-skill="C" data-pct="85">
-                  <div className="skill-bar-label"><span>C</span><span className="skill-pct">85%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '85%' }}></div></div>
+            {SKILL_CATEGORIES.map((category, idx) => (
+              <div
+                key={category.title}
+                className="skill-category glass-card reveal-up"
+                style={idx > 0 ? { '--delay': `${(idx % 2) * 0.1}s` } : undefined}
+              >
+                <div className="skill-cat-header">
+                  <div className="skill-icon"><i className={category.icon}></i></div>
+                  <h3>{category.title}</h3>
                 </div>
-                <div className="skill-bar-item" data-skill="C++" data-pct="80">
-                  <div className="skill-bar-label"><span>C++</span><span className="skill-pct">80%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '80%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-skill="Python" data-pct="90">
-                  <div className="skill-bar-label"><span>Python</span><span className="skill-pct">90%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '90%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-skill="Java" data-pct="75">
-                  <div className="skill-bar-label"><span>Java</span><span className="skill-pct">75%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '75%' }}></div></div>
+                <div className="skill-tags">
+                  {category.skills.map((skill) => (
+                    <span key={skill.name} className="skill-tag">
+                      {SKILL_LOGOS[skill.logo]}
+                      <span>{skill.name}</span>
+                    </span>
+                  ))}
                 </div>
               </div>
-            </div>
-
-            <div className="skill-category glass-card reveal-up" style={{ '--delay': '0.1s' }}>
-              <div className="skill-cat-header">
-                <div className="skill-icon"><i className="fas fa-globe"></i></div>
-                <h3>Web Development</h3>
-              </div>
-              <div className="skill-bars">
-                <div className="skill-bar-item" data-pct="88">
-                  <div className="skill-bar-label"><span>HTML/CSS</span><span className="skill-pct">88%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '88%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-pct="80">
-                  <div className="skill-bar-label"><span>JavaScript</span><span className="skill-pct">80%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '80%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-pct="75">
-                  <div className="skill-bar-label"><span>MERN Stack</span><span className="skill-pct">75%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '75%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-pct="72">
-                  <div className="skill-bar-label"><span>Next.js</span><span className="skill-pct">72%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '72%' }}></div></div>
-                </div>
-              </div>
-            </div>
-
-            <div className="skill-category glass-card reveal-up" style={{ '--delay': '0.2s' }}>
-              <div className="skill-cat-header">
-                <div className="skill-icon"><i className="fas fa-brain"></i></div>
-                <h3>AI / Data Science</h3>
-              </div>
-              <div className="skill-bars">
-                <div className="skill-bar-item" data-pct="88">
-                  <div className="skill-bar-label"><span>Pandas</span><span className="skill-pct">88%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '88%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-pct="85">
-                  <div className="skill-bar-label"><span>NumPy</span><span className="skill-pct">85%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '85%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-pct="82">
-                  <div className="skill-bar-label"><span>Data Cleaning</span><span className="skill-pct">82%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '82%' }}></div></div>
-                </div>
-                <div className="skill-bar-item" data-pct="80">
-                  <div className="skill-bar-label"><span>Data Analysis</span><span className="skill-pct">80%</span></div>
-                  <div className="skill-bar-track"><div className="skill-bar-fill" style={{ '--pct': '80%' }}></div></div>
-                </div>
-              </div>
-            </div>
-
-            <div className="skill-category glass-card reveal-up" style={{ '--delay': '0.3s' }}>
-              <div className="skill-cat-header">
-                <div className="skill-icon"><i className="fas fa-tools"></i></div>
-                <h3>Tools & Concepts</h3>
-              </div>
-              <div className="skill-tags">
-                <span className="skill-tag"><i className="fab fa-github"></i> GitHub</span>
-                <span className="skill-tag"><i className="fas fa-code"></i> VS Code</span>
-                <span className="skill-tag"><i className="fas fa-pen-ruler"></i> Figma</span>
-                <span className="skill-tag"><i className="fas fa-palette"></i> Canva</span>
-                <span className="skill-tag"><i className="fas fa-book-open"></i> Jupyter</span>
-                <span className="skill-tag"><i className="fas fa-file-excel"></i> Excel</span>
-                <span className="skill-tag"><i className="fas fa-cube"></i> OOP</span>
-                <span className="skill-tag"><i className="fas fa-sitemap"></i> DSA</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -825,9 +1014,9 @@ export default function App() {
             <button className={`filter-btn ${projFilter === 'web' ? 'active' : ''}`} onClick={() => setProjFilter('web')}>Web Projects</button>
             <button className={`filter-btn ${projFilter === 'system' ? 'active' : ''}`} onClick={() => setProjFilter('system')}>System Projects</button>
           </div>
-          <div className="projects-grid">
-            {PROJECTS.filter(p => projFilter === 'all' || p.category.includes(projFilter)).map((p, i) => (
-              <div key={p.title} className="project-card glass-card tilt-card reveal-up" style={{ '--delay': `${i * 0.1}s` }}>
+          <div className="projects-grid reveal-up">
+            {PROJECTS.filter(p => projFilter === 'all' || p.category.split(' ').includes(projFilter)).map((p) => (
+              <div key={p.title} className="project-card glass-card tilt-card">
                 <div className="project-img-wrap">
                   <img src={p.src} alt={p.title} className="project-screenshot" />
                   <div className="project-overlay">
@@ -1012,7 +1201,7 @@ export default function App() {
               <div className="ring-wrap">
                 <svg className="ring-svg" viewBox="0 0 120 120">
                   <circle className="ring-bg" cx="60" cy="60" r="50"/>
-                  <circle className="ring-fill ring--leetcode animate-stroke" cx="60" cy="60" r="50" style={{ strokeDashoffset: `${2 * Math.PI * 50 * (1 - 70/100)}` }}/>
+                  <circle className="ring-fill ring--leetcode animate-stroke" cx="60" cy="60" r="50" style={{ strokeDashoffset: `${2 * Math.PI * 50 * (1 - 80/100)}` }}/>
                 </svg>
                 <div className="ring-inner">
                   <i className="fas fa-bolt stat-icon"></i>
@@ -1027,7 +1216,7 @@ export default function App() {
               <div className="ring-wrap">
                 <svg className="ring-svg" viewBox="0 0 120 120">
                   <circle className="ring-bg" cx="60" cy="60" r="50"/>
-                  <circle className="ring-fill ring--contest animate-stroke" cx="60" cy="60" r="50" style={{ strokeDashoffset: `${2 * Math.PI * 50 * (1 - 73/100)}` }}/>
+                  <circle className="ring-fill ring--contest animate-stroke" cx="60" cy="60" r="50" style={{ strokeDashoffset: `${2 * Math.PI * 50 * (1 - 82/100)}` }}/>
                 </svg>
                 <div className="ring-inner">
                   <i className="fas fa-trophy stat-icon"></i>
@@ -1109,7 +1298,7 @@ export default function App() {
                   <div className="cert-icon"><i className={cert.icon}></i></div>
                   <h4>{cert.title}</h4>
                   <p className="cert-issuer">{cert.issuer}</p>
-                  <div className={`cert-badge ${cert.isNptel ? 'cert-badge--nptel' : ''} ${cert.isIbm ? 'cert-badge--ibm' : ''}`}>{cert.badge}</div>
+                  <div className={`cert-badge ${cert.variant ? `cert-badge--${cert.variant}` : ''}`}>{cert.badge}</div>
                 </div>
               ))}
             </div>
@@ -1265,7 +1454,7 @@ export default function App() {
                 src="saai-tech.mp4"
                 controls
                 playsInline
-                preload="metadata"
+                preload="auto"
                 poster="profile.jpg"
                 autoPlay
                 aria-label="Saaiprasath S Self Introduction Video"
@@ -1280,7 +1469,7 @@ export default function App() {
                     <span>AI & Data Science Engineer</span>
                   </div>
                 </div>
-                <a href="Saaiprasath_S_Data_Analytics_Resume (1).pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
+                <a href="Saaiprasath_S_Resume (2).pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm" style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
                   <i className="fas fa-download"></i> Resume
                 </a>
               </div>

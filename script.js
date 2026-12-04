@@ -268,20 +268,27 @@
       btn.classList.add('active');
       const filter = btn.dataset.filter;
       cards.forEach(card => {
-        const cats = card.dataset.category || '';
+        const cats = (card.dataset.category || '').split(/\s+/).filter(Boolean);
+        if (card._filterTimer) {
+          clearTimeout(card._filterTimer);
+          card._filterTimer = null;
+        }
         if (filter === 'all' || cats.includes(filter)) {
           card.style.display = '';
+          card.classList.add('revealed');
+          card.style.transition = 'none';
           card.style.opacity = '0';
           card.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            card.style.transition = 'all 0.4s cubic-bezier(0.4,0,0.2,1)';
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 20);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              card.style.transition = 'all 0.35s cubic-bezier(0.4,0,0.2,1)';
+              card.style.opacity = '1';
+              card.style.transform = 'scale(1)';
+            });
+          });
         } else {
+          card.style.display = 'none';
           card.style.opacity = '0';
-          card.style.transform = 'scale(0.9)';
-          setTimeout(() => { card.style.display = 'none'; }, 400);
         }
       });
     });
